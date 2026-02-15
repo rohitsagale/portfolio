@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Rohit Sagale · full‑stack portfolio</title>
+ <!-- Bootstrap 5 + Icons + Fonts -->
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+  * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+  }
+
+  body {
+   font-family: 'Space Grotesk', sans-serif;
+   background-color: #f5f2ff;
+   color: #171717;
+   overflow-x: hidden;
+   scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .display-4 {
+   font-weight: 700;
+   letter-spacing: -0.02em;
+  }
+
+  /* animated gradient background for hero */
+  .hero-wrapper {
+   background: linear-gradient(-45deg, #f7f0ff, #e3dcff, #d4e4ff, #cff2ff);
+   background-size: 400% 400%;
+   animation: gradientFlow 12s ease infinite;
+   position: relative;
+   isolation: isolate;
+  }
+
+  @keyframes gradientFlow {
+   0% {
+    background-position: 0% 50%;
+   }
+
+   50% {
+    background-position: 100% 50%;
+   }
+
+   100% {
+    background-position: 0% 50%;
+   }
+  }
+
+  /* floating blobs */
+  .blob {
+   position: absolute;
+   width: 300px;
+   height: 300px;
+   background: rgba(130, 100, 255, 0.15);
+   border-radius: 50%;
+   filter: blur(70px);
+   z-index: 0;
+   animation: floatBlob 16s infinite alternate ease-in-out;
+  }
+
+  .blob1 {
+   top: -100px;
+   left: -100px;
+   background: #a07eff;
+  }
+
+  .blob2 {
+   bottom: -80px;
+   right: -50px;
+   width: 400px;
+   height: 400px;
+   background: #6dc7ff;
+   animation-duration: 20s;
+  }
+
+  .blob3 {
+   top: 40%;
+   right: 15%;
+   width: 200px;
+   height: 200px;
+   background: #ffb3c6;
+   animation-duration: 14s;
+  }
+
+  @keyframes floatBlob {
+   0% {
+    transform: translate(0, 0) scale(1);
+   }
+
+   100% {
+    transform: translate(40px, -30px) scale(1.1);
+   }
+  }
+
+  .navbar {
+   background: rgba(255, 255, 255, 0.7);
+   backdrop-filter: blur(16px);
+   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .navbar-brand {
+   font-weight: 700;
+   background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   background-clip: text;
+  }
+
+  .nav-link {
+   font-weight: 500;
+   color: #2d2d2d;
+   transition: 0.2s;
+   position: relative;
+  }
+
+  .nav-link:hover {
+   color: #5b3c9e;
+  }
+
+  .nav-link.active::after {
+   content: '';
+   position: absolute;
+   bottom: 0;
+   left: 1rem;
+   right: 1rem;
+   height: 3px;
+   background: linear-gradient(90deg, #5b3c9e, #b46ef3);
+   border-radius: 3px 3px 0 0;
+  }
+
+  /* profile image glow */
+  .profile-glow {
+   width: 260px;
+   height: 260px;
+   border-radius: 50%;
+   padding: 8px;
+   background: linear-gradient(135deg, #5b3c9e, #b46ef3, #ff8a7a);
+   box-shadow: 0 30px 45px -15px rgba(90, 60, 180, 0.4);
+   animation: borderRotate 6s linear infinite;
+  }
+
+  @keyframes borderRotate {
+   0% {
+    transform: rotate(0deg);
+   }
+
+   100% {
+    transform: rotate(360deg);
+   }
+  }
+
+  .profile-glow img {
+   width: 100%;
+   height: 100%;
+   border-radius: 50%;
+   border: 4px solid white;
+   object-fit: cover;
+   transform: rotate(0deg);
+   /* cancel parent rotation */
+  }
+
+  /* typing animation */
+  .typed-text {
+   border-right: 3px solid #5b3c9e;
+   animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes blink {
+
+   0%,
+   100% {
+    border-color: transparent;
+   }
+
+   50% {
+    border-color: #5b3c9e;
+   }
+  }
+
+  /* section title with double underline */
+  .section-title {
+   font-size: 2.5rem;
+   font-weight: 700;
+   display: inline-block;
+   margin-bottom: 2.5rem;
+   position: relative;
+   background: linear-gradient(145deg, #2a1b4b, #5b3c9e);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+  }
+
+  .section-title::before {
+   content: '';
+   position: absolute;
+   bottom: -10px;
+   left: 0;
+   width: 80px;
+   height: 5px;
+   background: linear-gradient(90deg, #9f7aea, #ed64a6);
+   border-radius: 4px;
+   z-index: 2;
+  }
+
+  .section-title::after {
+   content: '';
+   position: absolute;
+   bottom: -16px;
+   left: 10px;
+   width: 50px;
+   height: 5px;
+   background: linear-gradient(90deg, #ed64a6, #f6ad55);
+   border-radius: 4px;
+   opacity: 0.6;
+  }
+
+  /* experience cards with glassmorphism + hover */
+  .exp-card {
+   background: rgba(255, 255, 255, 0.7);
+   backdrop-filter: blur(12px);
+   border: 1px solid rgba(255, 255, 255, 0.6);
+   border-radius: 36px;
+   padding: 2rem 1.5rem;
+   box-shadow: 0 30px 50px -20px rgba(70, 40, 140, 0.25);
+   transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+   height: 100%;
+   position: relative;
+   z-index: 2;
+  }
+
+  .exp-card:hover {
+   transform: translateY(-16px) scale(1.01);
+   background: rgba(255, 255, 255, 0.85);
+   box-shadow: 0 40px 60px -15px #6d4fc7;
+   border-color: white;
+  }
+
+  .company-pill {
+   background: rgba(90, 60, 180, 0.15);
+   padding: 0.4rem 1.2rem;
+   border-radius: 40px;
+   font-weight: 600;
+   color: #4a2c7c;
+   font-size: 0.8rem;
+   backdrop-filter: blur(4px);
+  }
+
+  .list-star li {
+   margin-bottom: 0.7rem;
+   display: flex;
+   gap: 10px;
+   align-items: baseline;
+  }
+
+  .list-star li i {
+   color: #9f7aea;
+   font-size: 0.9rem;
+   margin-top: 4px;
+  }
+
+  /* skill chips with animated gradient */
+  .skill-chip {
+   background: white;
+   border: none;
+   padding: 10px 22px;
+   border-radius: 60px;
+   font-weight: 500;
+   box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.15);
+   transition: 0.25s;
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   margin: 0.5rem;
+   border: 1px solid #e9e2ff;
+  }
+
+  .skill-chip:hover {
+   background: linear-gradient(145deg, #8b5cf6, #d946ef);
+   color: white;
+   transform: scale(1.08) translateY(-3px);
+   box-shadow: 0 18px 25px -10px #b46ef3;
+   border-color: transparent;
+  }
+
+  .skill-chip i {
+   font-size: 1.2rem;
+  }
+
+  /* project cards (featured work) */
+  .project-card {
+   border-radius: 32px;
+   background: white;
+   padding: 1.8rem;
+   box-shadow: 0 25px 35px -18px rgba(98, 63, 163, 0.2);
+   transition: 0.3s;
+   border: 1px solid #f0ecff;
+   height: 100%;
+  }
+
+  .project-card:hover {
+   transform: scale(1.02) translateY(-8px);
+   box-shadow: 0 35px 45px -15px #7c5cdb;
+   border-color: #b39eff;
+  }
+
+  .project-icon {
+   background: #efeaff;
+   width: 60px;
+   height: 60px;
+   border-radius: 30px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 2rem;
+   color: #5b3c9e;
+   margin-bottom: 1.5rem;
+  }
+
+  /* contact cards */
+  .contact-card {
+   background: rgba(255, 255, 255, 0.6);
+   backdrop-filter: blur(10px);
+   border-radius: 28px;
+   padding: 2rem 1rem;
+   transition: 0.2s;
+   border: 1px solid rgba(255, 255, 255, 0.7);
+   text-align: center;
+  }
+
+  .contact-card:hover {
+   background: white;
+   box-shadow: 0 30px 35px -20px #7f64d3;
+  }
+
+  /* footer */
+  .footer-gradient {
+   background: linear-gradient(145deg, #1b1430, #2c204b);
+   color: #ddd;
+  }
+
+  .back-to-top {
+   position: fixed;
+   bottom: 30px;
+   right: 30px;
+   background: #5b3c9e;
+   color: white;
+   width: 50px;
+   height: 50px;
+   border-radius: 30px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.5rem;
+   box-shadow: 0 15px 30px -5px #4f33b3;
+   opacity: 0.8;
+   transition: 0.2s;
+   z-index: 99;
+   border: 2px solid white;
+  }
+
+  .back-to-top:hover {
+   opacity: 1;
+   transform: scale(1.1);
+   background: #7d5bd6;
+  }
+
+  @media (max-width: 768px) {
+   .profile-glow {
+    width: 200px;
+    height: 200px;
+   }
+  }
+ </style>
+</head>
+
+<body>
+
+ <!-- back to top button -->
+ <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+ <!-- navbar -->
+ <nav class="navbar navbar-expand-lg sticky-top py-3">
+  <div class="container">
+   <a class="navbar-brand fs-2" href="#"><i class="fas fa-crown me-2"
+     style="background:linear-gradient(145deg,#d76d77,#ffaf7b); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"></i>Rohit
+    Sagale</a>
+   <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+   </button>
+   <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav align-items-center">
+     <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+     <li class="nav-item"><a class="nav-link px-3" href="#experience">Experience</a></li>
+     <li class="nav-item"><a class="nav-link px-3" href="#work">Featured work</a></li>
+     <li class="nav-item"><a class="nav-link px-3" href="#skills">Skills</a></li>
+     <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+     <li class="nav-item ms-2">
+      <a class="btn btn-outline-dark rounded-pill px-4 py-2" href="#" style="border-width:2px;"><i
+        class="fas fa-download me-2"></i>Resume</a>
+     </li>
+    </ul>
+   </div>
+  </div>
+ </nav>
+
+ <!-- hero section with blobs -->
+ <div class="hero-wrapper position-relative overflow-hidden" id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="container position-relative" style="z-index: 10;">
+   <div class="row min-vh-100 align-items-center py-5 g-5">
+    <div class="col-lg-7">
+     <span class="badge bg-white text-dark rounded-pill px-4 py-2 mb-4 shadow-sm"><i
+       class="fas fa-bolt me-1 text-primary"></i>Software Engineer</span>
+     <h1 class="display-3 fw-bold mb-3" style="line-height:1.1;">Rohit Sagale</h1>
+     <div class="d-flex align-items-center gap-3 mb-4">
+      <span class="h3 mb-0 fw-light">I build</span>
+      <span class="h2 typed-text fw-bold" id="typing" style="color:#5b3c9e;">web apps</span>
+     </div>
+     <p class="lead text-secondary mb-4 col-lg-10">Passionate Full‑Stack Developer with hands‑on experience in Python,
+      Flask, React, and REST APIs. Currently building scalable solutions at Prabha Technology.</p>
+     <div class="d-flex flex-wrap gap-3 mb-4">
+      <div><i class="fas fa-envelope me-2 text-primary"></i>rohitsagale7@gmail.com</div>
+      <div><i class="fas fa-map-pin me-2 text-primary"></i>Pune, India</div>
+     </div>
+     <div class="d-flex gap-3">
+      <a href="#contact" class="btn btn-lg rounded-pill px-5 py-3"
+       style="background: linear-gradient(145deg,#5b3c9e,#8f6ef0); color:white; border:none; box-shadow:0 15px 25px -8px #7b5cd0;">Let's
+       talk</a>
+      <a href="#work" class="btn btn-lg rounded-pill px-5 py-3 bg-white text-dark border-0 shadow-sm">View work</a>
+     </div>
+    </div>
+    <div class="col-lg-5 text-center">
+     <div class="profile-glow mx-auto">
+      <img
+       src="https://ui-avatars.com/api/?name=Rohit+Sagale&background=5b3c9e&color=fff&size=240&bold=true&length=2&font-size=0.50"
+       alt="Rohit">
+     </div>
+     <div class="mt-4 d-flex justify-content-center gap-2">
+      <span class="badge bg-white text-dark p-3 rounded-4 shadow-sm"><i
+        class="fab fa-python me-1 text-primary"></i>Python</span>
+      <span class="badge bg-white text-dark p-3 rounded-4 shadow-sm"><i
+        class="fab fa-react me-1 text-info"></i>React</span>
+      <span class="badge bg-white text-dark p-3 rounded-4 shadow-sm"><i
+        class="fas fa-database me-1 text-warning"></i>SQL</span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Experience section (cards with glass) -->
+ <section id="experience" class="py-5" style="background: #fcfaff;">
+  <div class="container py-5">
+   <h2 class="section-title">experience</h2>
+   <div class="row g-4">
+    <!-- Prabha Technology -->
+    <div class="col-md-6 col-lg-4">
+     <div class="exp-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+       <h3 class="h5 fw-bold">Junior Software Engineer</h3>
+       <span class="company-pill"><i class="far fa-calendar me-1"></i>10/2025 – present</span>
+      </div>
+      <p class="text-primary fw-semibold mb-2">Prabha Technology · Pune</p>
+      <ul class="list-star list-unstyled small">
+       <li><i class="fas fa-star"></i> Python, Flask/Django, React.js, SQL full‑stack</li>
+       <li><i class="fas fa-star"></i> RESTful APIs & seamless integration</li>
+       <li><i class="fas fa-star"></i> Git/GitHub, code reviews, agile</li>
+       <li><i class="fas fa-star"></i> performance tuning & deployment</li>
+      </ul>
+     </div>
+    </div>
+    <!-- Websums Software -->
+    <div class="col-md-6 col-lg-4">
+     <div class="exp-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+       <h3 class="h5 fw-bold">Python Developer (Intern)</h3>
+       <span class="company-pill"><i class="far fa-calendar me-1"></i>11/2024 – 06/2025</span>
+      </div>
+      <p class="text-primary fw-semibold mb-2">Websums Software · Sambhajinagar</p>
+      <ul class="list-star list-unstyled small">
+       <li><i class="fas fa-star"></i> Flask web apps & REST APIs</li>
+       <li><i class="fas fa-star"></i> SQL DB design, CRUD, optimization</li>
+       <li><i class="fas fa-star"></i> Git flow, agile, code reviews</li>
+       <li><i class="fas fa-star"></i> backend logic & API testing</li>
+      </ul>
+     </div>
+    </div>
+    <!-- AZ2 IT HUB -->
+    <div class="col-md-6 col-lg-4">
+     <div class="exp-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+       <h3 class="h5 fw-bold">Full‑Stack Intern</h3>
+       <span class="company-pill"><i class="far fa-calendar me-1"></i>05/2024 – 10/2024</span>
+      </div>
+      <p class="text-primary fw-semibold mb-2">AZ2 IT HUB · Ahmednagar</p>
+      <ul class="list-star list-unstyled small">
+       <li><i class="fas fa-star"></i> Python, Flask, Django, Bootstrap</li>
+       <li><i class="fas fa-star"></i> responsive UI + REST APIs</li>
+       <li><i class="fas fa-star"></i> SQL modeling & performance</li>
+       <li><i class="fas fa-star"></i> full SDLC from req to deploy</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Featured work (projects derived from internships) -->
+ <section id="work" class="py-5 bg-white">
+  <div class="container py-4">
+   <h2 class="section-title">featured work</h2>
+   <div class="row g-4">
+    <div class="col-md-4">
+     <div class="project-card">
+      <div class="project-icon"><i class="fas fa-flask"></i></div>
+      <h4 class="h5 fw-bold">Flask Dashboard</h4>
+      <p class="text-secondary small">Analytics dashboard with Flask, SQLite, and Chart.js. Used during Websums
+       internship for internal metrics.</p>
+      <span class="badge bg-light text-dark me-1">Flask</span><span class="badge bg-light text-dark">SQL</span>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="project-card">
+      <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
+      <h4 class="h5 fw-bold">Weather API service</h4>
+      <p class="text-secondary small">RESTful API using Flask and third‑party weather data. Integrated with React
+       frontend at AZ2 IT HUB.</p>
+      <span class="badge bg-light text-dark me-1">REST</span><span class="badge bg-light text-dark">React</span>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="project-card">
+      <div class="project-icon"><i class="fas fa-tasks"></i></div>
+      <h4 class="h5 fw-bold">Task manager (Full‑stack)</h4>
+      <p class="text-secondary small">Django + Bootstrap todo app with user auth. Deployed during full‑stack internship
+       at Prabha Technology.</p>
+      <span class="badge bg-light text-dark me-1">Django</span><span class="badge bg-light text-dark">Bootstrap</span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Education + Skills combined -->
+ <section id="skills" class="py-5" style="background:#f3f0ff;">
+  <div class="container py-4">
+   <div class="row g-5">
+    <div class="col-md-5">
+     <h2 class="section-title">education</h2>
+     <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
+      <h5 class="fw-bold"><i class="fas fa-graduation-cap text-primary me-2"></i>MCA (Master of Computer Applications)
+      </h5>
+      <p class="mb-0 text-secondary">B.P.Hivale Institute, Ahmednagar</p>
+      <span class="badge bg-light mt-2">09/2025 – 05/2027</span>
+     </div>
+     <div class="bg-white p-4 rounded-4 shadow-sm">
+      <h5 class="fw-bold"><i class="fas fa-laptop-code text-primary me-2"></i>BBA (Computer Applications)</h5>
+      <p class="mb-0 text-secondary">Savitribai Phule Pune University</p>
+      <span class="badge bg-light mt-2">07/2022 – 04/2025</span>
+     </div>
+    </div>
+    <div class="col-md-7">
+     <h2 class="section-title">tech toolkit</h2>
+     <div class="d-flex flex-wrap">
+      <span class="skill-chip"><i class="fab fa-python"></i>Python</span>
+      <span class="skill-chip"><i class="fas fa-fire"></i>Flask</span>
+      <span class="skill-chip"><i class="fab fa-django"></i>Django</span>
+      <span class="skill-chip"><i class="fas fa-database"></i>SQL</span>
+      <span class="skill-chip"><i class="fas fa-cloud"></i>REST</span>
+      <span class="skill-chip"><i class="fab fa-git-alt"></i>Git</span>
+      <span class="skill-chip"><i class="fab fa-react"></i>React</span>
+      <span class="skill-chip"><i class="fas fa-leaf"></i>MongoDB</span>
+      <span class="skill-chip"><i class="fas fa-water"></i>DBeaver</span>
+      <span class="skill-chip"><i class="fas fa-paper-plane"></i>Postman</span>
+      <span class="skill-chip"><i class="fab fa-html5"></i>HTML5</span>
+      <span class="skill-chip"><i class="fab fa-css3-alt"></i>CSS3</span>
+      <span class="skill-chip"><i class="fab fa-js"></i>JavaScript</span>
+      <span class="skill-chip"><i class="fab fa-github"></i>GitHub</span>
+      <span class="skill-chip"><i class="fas fa-code-branch"></i>Code Review</span>
+      <span class="skill-chip"><i class="fab fa-bootstrap"></i>Bootstrap</span>
+      <span class="skill-chip"><i class="fas fa-sync"></i>SDLC</span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Contact / Let's connect -->
+ <section id="contact" class="py-5 bg-white">
+  <div class="container py-4">
+   <h2 class="section-title text-center" style="display:block; text-align:center;">connect with me</h2>
+   <div class="row g-4 mt-3 justify-content-center">
+    <div class="col-md-3 col-6">
+     <a href="mailto:rohitsagale7@gmail.com" class="text-decoration-none">
+      <div class="contact-card">
+       <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+       <h5 class="h6">Email</h5>
+       <span class="small">rohitsagale7</span>
+      </div>
+     </a>
+    </div>
+    <div class="col-md-3 col-6">
+     <a href="#" class="text-decoration-none">
+      <div class="contact-card">
+       <i class="fab fa-linkedin fa-3x text-primary mb-3"></i>
+       <h5 class="h6">LinkedIn</h5>
+       <span class="small">/in/rohit-sagale</span>
+      </div>
+     </a>
+    </div>
+    <div class="col-md-3 col-6">
+     <a href="#" class="text-decoration-none">
+      <div class="contact-card">
+       <i class="fab fa-github fa-3x text-primary mb-3"></i>
+       <h5 class="h6">GitHub</h5>
+       <span class="small">/rohit-sagale</span>
+      </div>
+     </a>
+    </div>
+    <div class="col-md-3 col-6">
+     <div class="contact-card">
+      <i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i>
+      <h5 class="h6">Location</h5>
+      <span class="small">Pune</span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- footer with gradient -->
+ <!-- Professional Footer with Gradient -->
+ <footer class="footer-gradient py-4">
+  <div class="container text-center">
+   <p class="mb-0">
+    © 2025 <strong>Rohit Sagale</strong> | Python Developer • React.js Developer • SQL Enthusiast
+   </p>
+
+   <p class="small opacity-75 mt-2">
+    Built with ❤️ using Bootstrap | Designed & Developed by Rohit Sagale
+   </p>
+
+   <p class="small mt-1">
+    📧 rohitsagale7@gmail.com | 📍 Pune, Maharashtra
+   </p>
+  </div>
+ </footer>
+
+
+ <!-- Bootstrap JS -->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+ <!-- simple typing effect -->
+ <script>
+  const words = ["web apps", "REST APIs", "full‑stack solutions", "Python backends"];
+  let i = 0;
+  let j = 0;
+  let currentWord = "";
+  let isDeleting = false;
+  const el = document.getElementById("typing");
+
+  function typeEffect() {
+   if (i >= words.length) i = 0;
+   const full = words[i];
+   if (isDeleting) {
+    currentWord = full.substring(0, j - 1);
+    j--;
+   } else {
+    currentWord = full.substring(0, j + 1);
+    j++;
+   }
+   el.innerHTML = currentWord;
+   if (!isDeleting && j === full.length) {
+    isDeleting = true;
+    setTimeout(typeEffect, 2000);
+   } else if (isDeleting && j === 0) {
+    isDeleting = false;
+    i++;
+    setTimeout(typeEffect, 400);
+   } else {
+    setTimeout(typeEffect, isDeleting ? 80 : 120);
+   }
+  }
+  typeEffect();
+
+  // active nav highlight (basic)
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+   let fromTop = window.scrollY + 100;
+   navLinks.forEach(link => {
+    let section = document.querySelector(link.getAttribute('href'));
+    if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+     link.classList.add('active');
+    } else {
+     link.classList.remove('active');
+    }
+   });
+  });
+ </script>
+</body>
+
+</html>
